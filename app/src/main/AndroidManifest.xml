@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- صلاحية قراءة الصور فقط لأندرويد 13 (API 33) وما فوق -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- صلاحية قراءة الصور للإصدارات الأقدم من أندرويد 13 (حتى API 32) -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:allowBackup="true"
+        android:label="ExpatHousing"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        tools:targetApi="31"
+        android:icon="@drawable/logo">
+
+       
+
+        <!-- شاشة البداية / تسجيل الدخول -->
+        <activity
+            android:name=".TselActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- الصفحة الرئيسية -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+
+        <!-- صفحة التفاصيل -->
+        <activity
+            android:name=".MainDetailsActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
